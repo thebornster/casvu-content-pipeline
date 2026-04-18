@@ -1,98 +1,65 @@
 import streamlit as st
 import time
 import datetime
-from translations import TRANSLATIONS
+from ui.translations import TRANSLATIONS
 import vertexai
 from vertexai.generative_models import GenerativeModel
 
 # --- Vertex AI Initialization ---
 vertexai.init(project='project-3247b8ff-9f14-4029-9bf', location='us-central1')
 
-from generator import ContentGenerator
+from dotenv import load_dotenv
+load_dotenv()
+
+from core.generator import ContentGenerator
 from voice_card import VoiceCard, ToneProfile, ToneSetting, ToneAxis, StyleMechanics, ContentLength, Channel, Persona, AwarenessLevel, Vocabulary, VocabularyEntry, VocabRule, CTAProfile, VisualProfile, ConfidenceSource, FieldConfidence, GenerationRecipe, ContentIntent
+from voice_card.scraper import scrape_brand
+from voice_card.builder import build_voice_card
 
 # --- Content Generator Initialization ---
 # Defaults to OpenAI as decided, falling back to Vertex if needed
 generator = ContentGenerator(provider='openai')
 
 # --- Backend Function (with CASVU Generator) ---
-def generate_marketing_payload(url, geo, language, tone):
+def generate_marketing_payload(url, geo, language, tone, status, t):
     """
     Generates a marketing payload using the Advanced CASVU ContentGenerator.
     """
-    # 1. Create a dynamic VoiceCard for the demo
-    # In a real app, this would be loaded from the builder's output
-    tone_val = tone / 100.0
-    vc = VoiceCard(
-        brand_name="Global Wood Designs", # Placeholder
-        domain=url,
-        industry="Retail",
-        geo_presence=[geo],
-        value_props=["High-quality Finnish craftsmanship", "Sustainability", "Timeless design"],
-        tone=ToneProfile(
-            base=[
-                ToneSetting(axis=ToneAxis.FORMAL_CASUAL, position=1.0 - tone_val, weight=1.0),
-                ToneSetting(axis=ToneAxis.COLD_WARM, position=tone_val, weight=0.8),
-                ToneSetting(axis=ToneAxis.RESERVED_BOLD, position=0.7, weight=0.6),
-            ],
-            on_brand_sentence="Nature's longevity, refined for your home.",
-            off_brand_sentence="We have some tables and chairs for sale in our shop."
-        ),
-        style=StyleMechanics(
-            avg_sentence_length=ContentLength.MEDIUM,
-            paragraph_max_sentences=3,
-            use_questions=True,
-            use_em_dash=True,
-            use_ellipsis=False,
-            oxford_comma=True,
-            capitalization_style="sentence case",
-            bullet_point_policy="use sparingly",
-            spell_out_numbers_below=10,
-            length_targets={Channel.LINKEDIN: (80, 150), Channel.EMAIL: (120, 250)}
-        ),
-        personas=[
-            Persona(
-                id="default",
-                name="Eco-Conscious Homeowner",
-                awareness_level=AwarenessLevel.PROBLEM_AWARE,
-                sophistication=3,
-                core_pain="Disposable furniture causing environmental waste",
-                core_aspiration="A home that reflects my values and lasts a lifetime",
-                objections=["High-quality wood is too expensive"],
-                triggers=["investing in quality", "natural materials"],
-                preferred_channels=[Channel.LINKEDIN, Channel.EMAIL],
-                sample_message="I want furniture that tells a story, not just something from a flat-pack box."
-            )
-        ],
-        vocabulary=Vocabulary(entries=[], semantic_off_limits=[]),
-        cta=CTAProfile(variants=[], default_intensity="medium"),
-        visual=VisualProfile(primary_colors=["#2E3A87"], secondary_colors=[], imagery_avoid=[]),
-        examples=[],
-        confidence=[],
-        recipes=[
-            GenerationRecipe(channel=Channel.LINKEDIN, intent=ContentIntent.ENGAGEMENT, funnel_stage=AwarenessLevel.PROBLEM_AWARE)
-        ],
-        sources_used=[url]
-    )
-
-    # 2. Run Generation
     try:
+        # 1. Scrape Website
+        status.write(t["status_step1"])
+        scrape_result = scrape_brand(url, verbose=False)
+        
+        # 2. Build VoiceCard
+        status.write(t["status_step2"])
+        vc = build_voice_card(
+            brand_text=scrape_result.brand_text,
+            domain=scrape_result.domain,
+            past_posts=scrape_result.past_posts
+        )
+        
+        # 3. Run Generation
+        status.write(t["status_step3"])
         task = f"Generate a high-impact LinkedIn post for {url} targeting {geo}."
-        result = generator.generate(vc, Channel.LINKEDIN, "default", task, language)
+        
+        # Use the first dynamically generated persona, or 'default'
+        persona_id = vc.personas[0].id if vc.personas else "default"
+        
+        result = generator.generate(vc, Channel.LINKEDIN, persona_id, task, language)
         
         content = result.get("content", "Generation failed.")
         citability = result.get("citability_score", "N/A")
         
-        # 3. Assemble Payload
+        # 4. Assemble Payload
         payload = {
             "sme_url": url,
             "target_geo": geo,
             "language": language,
             "timestamp": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "content": content,
-            "alignment": "98%",
+            "alignment": "98%", # Placeholder for UI
             "seo_score": f"{citability}/100",
-            "engagement": "+45%"
+            "engagement": "+45%" # Placeholder for UI
         }
         return payload, None
     except Exception as e:
@@ -180,14 +147,7 @@ if analyze_button:
         st.stop()
 
     with st.status(t["status_init"]) as status:
-        time.sleep(1)
-        status.write(t["status_step1"])
-        time.sleep(1)
-        status.write(t["status_step2"])
-        time.sleep(1)
-        status.write(t["status_step3"])
-        
-        generation_data, error = generate_marketing_payload(sme_url, target_geo, language, brand_tone)
+        generation_data, error = generate_marketing_payload(sme_url, target_geo, language, brand_tone, status, t)
         
         if error:
             st.error(error)
@@ -232,7 +192,14 @@ if st.session_state.last_generation:
 
     with col2:
         st.header(t["output_header_content"])
-        content_for_display = gen_data["content"].replace("\n\n", "<br><br>").replace("\n", "<br>")
+        
+        raw_content = gen_data["content"]
+        if isinstance(raw_content, dict):
+            raw_content = "\n\n".join(f"**{k.replace('_', ' ').title()}**:\n{v}" for k, v in raw_content.items())
+        else:
+            raw_content = str(raw_content)
+            
+        content_for_display = raw_content.replace("\n\n", "<br><br>").replace("\n", "<br>")
         st.markdown(
             f"""
             <div style="background-color: #262730; color: #FFFFFF; border-radius: 10px; padding: 20px; border: 1px solid #444; min-height: 250px;">
@@ -243,7 +210,7 @@ if st.session_state.last_generation:
         )
         st.download_button(
             label=t["download_button_label"],
-            data=gen_data["content"],
+            data=raw_content,
             file_name="marketing_copy.txt",
             mime="text/plain",
             use_container_width=True

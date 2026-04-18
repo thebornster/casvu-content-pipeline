@@ -23,3 +23,5 @@ venv/
 # Data and assets (if generated or temporary)
 data/
 assets/
+
+.DS_Store
