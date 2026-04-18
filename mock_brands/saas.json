@@ -1,0 +1,45 @@
+{
+  "brand_name": "Lumina AI",
+  "domain": "lumina.ai",
+  "industry": "B2B SaaS",
+  "geo_presence": ["Global"],
+  "value_props": ["Automated Forecasting", "Predictive Analytics", "Zero-Config Integration"],
+  "tone": {
+    "base": [
+      {"axis": "formal_casual", "position": 0.1, "weight": 1.0},
+      {"axis": "reserved_bold", "position": 0.95, "weight": 0.9}
+    ],
+    "on_brand_sentence": "The future of supply chain isn't a guess; it's a calculation.",
+    "off_brand_sentence": "We think our software might help you do things better."
+  },
+  "style": {
+    "avg_sentence_length": "short",
+    "paragraph_max_sentences": 2,
+    "use_questions": false,
+    "use_em_dash": true,
+    "use_ellipsis": false,
+    "oxford_comma": true,
+    "capitalization_style": "sentence case",
+    "bullet_point_policy": "use sparingly",
+    "spell_out_numbers_below": 10,
+    "length_targets": {"linkedin": [50, 100]}
+  },
+  "personas": [{
+    "id": "cto",
+    "name": "Visionary CTO",
+    "awareness_level": "solution_aware",
+    "sophistication": 5,
+    "core_pain": "Inaccurate legacy data causing stockouts",
+    "core_aspiration": "Full operational transparency through AI",
+    "objections": ["Long implementation cycles"],
+    "triggers": ["Efficiency gains through automation"],
+    "preferred_channels": ["linkedin"]
+  }],
+  "vocabulary": {"entries": [], "semantic_off_limits": []},
+  "cta": {"variants": [], "default_intensity": "hard"},
+  "visual": {"primary_colors": ["#00FFCC"], "secondary_colors": [], "imagery_avoid": []},
+  "examples": [],
+  "confidence": [],
+  "recipes": [{"channel": "linkedin", "intent": "educational", "funnel_stage": "consideration"}],
+  "sources_used": ["manual"]
+}
