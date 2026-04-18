@@ -1,0 +1,25 @@
+# Environment variables
+.env
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Byte-compiled files
+*.pyo
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Virtual environments
+venv/
+.env/
+
+# IDE-specific files
+.vscode/
+.idea/
+
+# Data and assets (if generated or temporary)
+data/
+assets/
