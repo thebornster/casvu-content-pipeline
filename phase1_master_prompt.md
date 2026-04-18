@@ -350,7 +350,4 @@ export async function POST(req: Request) {
 
 ---
 
-> **KEY DIFFERENTIATOR**: This prompt system encodes actual citability research —
-> 134-167 word sweet spot, definition patterns = 2.1x citation rate, pronoun density < 4%, 
-> statistics = +40% citation rate. Data-driven prompt engineering backed by Princeton, 
-> Georgia Tech, and IIT Delhi research.
+
