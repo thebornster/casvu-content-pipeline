@@ -1,0 +1,46 @@
+{
+  "brand_name": "Kanniston Leipomo",
+  "domain": "kannistonleipomo.fi",
+  "industry": "Artisan Bakery",
+  "geo_presence": ["Finland"],
+  "value_props": ["Handmade since 1914", "Natural ingredients", "Helsinki heritage"],
+  "tone": {
+    "base": [
+      {"axis": "formal_casual", "position": 0.3, "weight": 1.0},
+      {"axis": "cold_warm", "position": 0.9, "weight": 0.8}
+    ],
+    "conflict_resolution": "channel_wins",
+    "on_brand_sentence": "Sourdough takes time, but the crust never lies.",
+    "off_brand_sentence": "Our mass-produced bread is efficient and cheap."
+  },
+  "style": {
+    "avg_sentence_length": "medium",
+    "paragraph_max_sentences": 3,
+    "use_questions": true,
+    "use_em_dash": true,
+    "use_ellipsis": false,
+    "oxford_comma": true,
+    "capitalization_style": "sentence case",
+    "bullet_point_policy": "use sparingly",
+    "spell_out_numbers_below": 10,
+    "length_targets": {"linkedin": [80, 150], "email": [120, 250]}
+  },
+  "personas": [{
+    "id": "foodie",
+    "name": "Artisan Food Lover",
+    "awareness_level": "problem_aware",
+    "sophistication": 4,
+    "core_pain": "Industrial bread lacks soul.",
+    "core_aspiration": "Finding authentic flavors.",
+    "objections": ["Price"],
+    "triggers": ["Fresh smell"],
+    "preferred_channels": ["linkedin"]
+  }],
+  "vocabulary": {"entries": [], "semantic_off_limits": []},
+  "cta": {"variants": [], "default_intensity": "medium"},
+  "visual": {"primary_colors": ["#4A3728"], "secondary_colors": [], "imagery_avoid": []},
+  "examples": [],
+  "confidence": [],
+  "recipes": [{"channel": "linkedin", "intent": "storytelling", "funnel_stage": "awareness"}],
+  "sources_used": ["manual"]
+}

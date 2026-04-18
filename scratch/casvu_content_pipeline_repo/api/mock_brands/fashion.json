@@ -1,0 +1,47 @@
+{
+  "brand_name": "Veridian Threads",
+  "domain": "veridianthreads.com",
+  "industry": "Sustainable Fashion",
+  "geo_presence": ["Global", "Europe"],
+  "value_props": ["100% Organic Cotton", "Ethical Labor Practices", "Circular Economy Model"],
+  "tone": {
+    "base": [
+      {"axis": "formal_casual", "position": 0.8, "weight": 1.0},
+      {"axis": "cold_warm", "position": 0.95, "weight": 0.9},
+      {"axis": "serious_playful", "position": 0.6, "weight": 0.7}
+    ],
+    "on_brand_sentence": "Your wardrobe shouldn't cost the Earth.",
+    "off_brand_sentence": "We sell cheap clothes for fast thinkers."
+  },
+  "style": {
+    "avg_sentence_length": "medium",
+    "paragraph_max_sentences": 3,
+    "use_questions": true,
+    "use_em_dash": true,
+    "use_ellipsis": false,
+    "oxford_comma": true,
+    "capitalization_style": "sentence case",
+    "bullet_point_policy": "use sparingly",
+    "spell_out_numbers_below": 10,
+    "length_targets": {"instagram": [40, 80]}
+  },
+  "personas": [{
+    "id": "gen-z",
+    "name": "Conscious Consumer",
+    "awareness_level": "solution_aware",
+    "sophistication": 4,
+    "core_pain": "Fashion industry's impact on climate change",
+    "core_aspiration": "Looking good without compromising ethical standards",
+    "objections": ["Higher price premium for organic"],
+    "triggers": ["Transparent supply chain", "Natural fibers"],
+    "preferred_channels": ["instagram"],
+    "sample_message": "I care about where my clothes come from. I want style that respects the planet."
+  }],
+  "vocabulary": {"entries": [], "semantic_off_limits": []},
+  "cta": {"variants": [], "default_intensity": "medium"},
+  "visual": {"primary_colors": ["#2D5A27"], "secondary_colors": ["#F5F5F5"], "imagery_avoid": []},
+  "examples": [],
+  "confidence": [],
+  "recipes": [{"channel": "instagram", "intent": "storytelling", "funnel_stage": "awareness"}],
+  "sources_used": ["manual"]
+}

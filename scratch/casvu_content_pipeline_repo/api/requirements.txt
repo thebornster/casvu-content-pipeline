@@ -1,0 +1,8 @@
+beautifulsoup4
+google-generativeai
+requests
+openai
+python-dotenv
+fastapi
+uvicorn
+pydantic
