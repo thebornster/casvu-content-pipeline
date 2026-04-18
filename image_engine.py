@@ -1,21 +1,29 @@
 from PIL import Image, ImageDraw, ImageFont
 import requests
 from io import BytesIO
+from urllib.parse import quote as url_quote
 
 def _hex_to_rgb(hex_color: str) -> tuple:
     """Converts a hex color string to an (R, G, B) tuple."""
     hex_color = hex_color.lstrip('#')
     return tuple(int(hex_color[i:i+2], 16) for i in (0, 2, 4))
 
-def _get_font(size: int) -> ImageFont.FreeTypeFont:
-    """Loads a font at a given size, with a fallback."""
-    try:
-        # Attempt to load a common system font
-        return ImageFont.truetype("C:\\Windows\\Fonts\\arial.ttf", size)
-    except IOError:
-        # Fallback to default font if the specified font is not found
-        print(f"Warning: Arial font not found. Falling back to default font for size {size}.")
-        return ImageFont.load_default()
+def _get_font(style: str, size: int) -> ImageFont.FreeTypeFont:
+    """Loads a font at a given size, trying multiple paths with a fallback."""
+    font_paths = {
+        'headline': ["C:\\Windows\\Fonts\\impact.ttf", "C:\\Windows\\Fonts\\segoeuib.ttf"],
+        'description': ["C:\\Windows\\Fonts\\calibri.ttf", "C:\\Windows\\Fonts\\arial.ttf"],
+        'brand': ["C:\\Windows\\Fonts\\calibri.ttf", "C:\\Windows\\Fonts\\arial.ttf"]
+    }
+    
+    for path in font_paths.get(style, []):
+        try:
+            return ImageFont.truetype(path, size)
+        except IOError:
+            continue
+            
+    print(f"Warning: Specified fonts for '{style}' not found. Falling back to default font.")
+    return ImageFont.load_default()
 
 def _wrap_text(text: str, font: ImageFont.FreeTypeFont, max_width: int) -> str:
     """Wraps text to fit within a maximum width."""
@@ -26,7 +34,6 @@ def _wrap_text(text: str, font: ImageFont.FreeTypeFont, max_width: int) -> str:
         
     current_line = words[0]
     for word in words[1:]:
-        # Check width with the new word
         test_line = f"{current_line} {word}"
         bbox = font.getbbox(test_line)
         line_width = bbox[2] - bbox[0]
@@ -40,82 +47,91 @@ def _wrap_text(text: str, font: ImageFont.FreeTypeFont, max_width: int) -> str:
     lines.append(current_line)
     return "\n".join(lines)
 
-def create_promo_asset(company_name: str, headline: str, description: str, logo_url: str, primary_color_hex: str, secondary_color_hex: str) -> str:
+def create_promo_asset(company_profile: dict) -> str:
     """
-    Generates an advanced promotional graphic with text, branding, and a gradient background.
+    Generates an advanced promotional graphic from a JSON/dict profile.
     """
     # --- 1. Setup and Configuration ---
     WIDTH, HEIGHT = 1080, 1350
-    PADDING = 80
-    BORDER_WIDTH = 15
+    PADDING = 60
     
-    primary_color_rgb = _hex_to_rgb(primary_color_hex)
-    secondary_color_rgb = _hex_to_rgb(secondary_color_hex)
-
-    # --- 2. Generate Gradient Base Image ---
-    base_image = Image.new('RGB', (WIDTH, HEIGHT))
-    draw = ImageDraw.Draw(base_image)
-    for y in range(HEIGHT):
-        # Calculate gradient ratio
-        ratio = y / HEIGHT
-        r = int(primary_color_rgb[0] * (1 - ratio) + secondary_color_rgb[0] * ratio)
-        g = int(primary_color_rgb[1] * (1 - ratio) + secondary_color_rgb[1] * ratio)
-        b = int(primary_color_rgb[2] * (1 - ratio) + secondary_color_rgb[2] * ratio)
-        draw.line([(0, y), (WIDTH, y)], fill=(r, g, b))
-
-    # --- 3. Text Layout ---
-    # Load fonts
-    font_headline = _get_font(80)
-    font_description = _get_font(40)
-    font_brand = _get_font(30)
-
-    # Wrap text
-    max_text_width = WIDTH - (2 * PADDING)
-    wrapped_headline = _wrap_text(headline, font_headline, max_text_width)
-    wrapped_description = _wrap_text(description, font_description, max_text_width)
-
-    # Draw headline
-    headline_bbox = draw.multiline_textbbox((PADDING, PADDING), wrapped_headline, font=font_headline)
-    draw.multiline_text(xy=(PADDING, PADDING), text=wrapped_headline, font=font_headline, fill='white')
-
-    # Draw description below headline
-    description_y = headline_bbox[3] + 40  # Position description 40px below headline
-    draw.multiline_text(xy=(PADDING, description_y), text=wrapped_description, font=font_description, fill=(230, 230, 230))
-
-    # --- 4. Branding Stack (Logo and Company Name) ---
+    # --- 2. Generate Background Image (Pollinations AI) ---
+    prompt_text = f"{company_profile.get('industry', '')} {company_profile.get('campaign_purpose', '')} advertising background, highly cinematic, no text"
+    encoded_prompt = url_quote(prompt_text)
+    pollinations_url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width={WIDTH}&height={HEIGHT}&nologo=true"
+    
     try:
+        response = requests.get(pollinations_url)
+        response.raise_for_status()
+        base_image = Image.open(BytesIO(response.content)).convert('RGBA')
+    except requests.exceptions.RequestException as e:
+        print(f"Error fetching from Pollinations AI: {e}. Falling back to solid color.")
+        primary_color_rgb = _hex_to_rgb(company_profile.get('primary_color', '#333333'))
+        base_image = Image.new('RGBA', (WIDTH, HEIGHT), color=primary_color_rgb)
+
+    # --- 3. Create and Apply Readability Overlay ---
+    overlay = Image.new('RGBA', (WIDTH, HEIGHT), (0, 0, 0, 0))
+    draw_overlay = ImageDraw.Draw(overlay)
+    
+    overlay_start_y = int(HEIGHT * 0.4)
+    draw_overlay.rectangle(
+        [(0, overlay_start_y), (WIDTH, HEIGHT)],
+        fill=(0, 0, 0, 150) # Semi-transparent black
+    )
+    base_image = Image.alpha_composite(base_image, overlay)
+    draw = ImageDraw.Draw(base_image)
+
+    # --- 4. Load Fonts ---
+    font_headline = _get_font('headline', 80)
+    font_description = _get_font('description', 40)
+    font_brand = _get_font('brand', 30)
+
+    # --- 5. Dynamic Text Layout ---
+    max_text_width = WIDTH - (2 * PADDING)
+    wrapped_headline = _wrap_text(company_profile.get('headline', ''), font_headline, max_text_width)
+    wrapped_description = _wrap_text(company_profile.get('description', ''), font_description, max_text_width)
+
+    # Calculate total text block height to center it
+    headline_bbox = draw.multiline_textbbox((0, 0), wrapped_headline, font=font_headline)
+    description_bbox = draw.multiline_textbbox((0, 0), wrapped_description, font=font_description)
+    headline_height = headline_bbox[3] - headline_bbox[1]
+    description_height = description_bbox[3] - description_bbox[1]
+    text_spacing = 30
+    total_text_height = headline_height + text_spacing + description_height
+    
+    # Center the block in the lower-middle
+    text_block_center_y = overlay_start_y + (HEIGHT - overlay_start_y) / 2
+    headline_y = text_block_center_y - (total_text_height / 2)
+    description_y = headline_y + headline_height + text_spacing
+
+    # Draw centered text
+    draw.multiline_text((WIDTH / 2, headline_y), wrapped_headline, font=font_headline, fill='white', anchor='ma', align='center')
+    draw.multiline_text((WIDTH / 2, description_y), wrapped_description, font=font_description, fill=(230, 230, 230), anchor='ma', align='center')
+
+    # --- 6. Branding Stack ---
+    try:
+        logo_url = company_profile.get('logo_url', '')
         response = requests.get(logo_url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'})
         response.raise_for_status()
-        logo_bytes = BytesIO(response.content)
         
-        with Image.open(logo_bytes).convert('RGBA') as logo:
-            logo.thumbnail((250, 250)) # Resize logo to a max width/height of 250px
+        with Image.open(BytesIO(response.content)).convert('RGBA') as logo:
+            logo.thumbnail((150, 150))
             
-            # Position company name text first
-            company_name_bbox = draw.textbbox((0, 0), company_name, font=font_brand)
-            company_name_width = company_name_bbox[2] - company_name_bbox[0]
-            company_name_x = WIDTH - PADDING - company_name_width
-            company_name_y = HEIGHT - PADDING - logo.height - (company_name_bbox[3] - company_name_bbox[1]) - 15
-            draw.text((company_name_x, company_name_y), company_name, font=font_brand, fill='white')
-
-            # Position logo below company name
-            logo_x = WIDTH - PADDING - logo.width
+            # Position logo at the bottom center
             logo_y = HEIGHT - PADDING - logo.height
+            logo_x = (WIDTH - logo.width) // 2
             base_image.paste(logo, (logo_x, logo_y), logo)
+            
+            # Position company name above the logo
+            company_name_y = logo_y - 15 # 15px spacing
+            draw.text((WIDTH / 2, company_name_y), company_profile.get('company_name', ''), font=font_brand, fill='white', anchor='mb')
 
     except Exception as e:
-        print(f"Error applying logo: {e}. Skipping logo.")
-        # Draw company name in corner even if logo fails
-        draw.text((WIDTH - PADDING - 150, HEIGHT - PADDING - 40), company_name, font=font_brand, fill='white', anchor="ra")
+        print(f"Error applying logo: {e}. Drawing company name only.")
+        draw.text((WIDTH / 2, HEIGHT - PADDING), company_profile.get('company_name', ''), font=font_brand, fill='white', anchor='mb')
 
-    # --- 5. Final Touches (Border) ---
-    draw.rectangle(
-        [0, 0, WIDTH, HEIGHT],
-        outline=primary_color_hex,
-        width=BORDER_WIDTH
-    )
-
-    # --- 6. Save and Return ---
+    # --- 7. Save and Return ---
+    final_image = base_image.convert('RGB') # Convert back to RGB for saving as PNG/JPG
     output_path = "final_promo.png"
-    base_image.save(output_path)
+    final_image.save(output_path)
     return output_path
