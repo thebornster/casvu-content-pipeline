@@ -9,7 +9,13 @@ try:
 except ImportError:
     HAS_VERTEX = False
 
-from voice_card import VoiceCard, Channel, Persona, AwarenessLevel, ContentIntent
+try:
+    import google.generativeai as genai
+    HAS_GEMINI = True
+except ImportError:
+    HAS_GEMINI = False
+
+from voice_card import VoiceCard, Channel, Persona, AwarenessLevel, ContentIntent, FunnelStage
 
 class ContentGenerator:
     """
@@ -22,10 +28,17 @@ class ContentGenerator:
         if provider == "openai":
             self.client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
             self.model = model or "gpt-4o"
+        elif provider == "gemini":
+            if not HAS_GEMINI:
+                raise ImportError("google-generativeai not installed.")
+            api_key = os.environ.get("GEMINI_API_KEY")
+            if not api_key:
+                raise ValueError("GEMINI_API_KEY not found in environment.")
+            genai.configure(api_key=api_key)
+            self.model_name = model or "gemini-pro-latest"
         elif provider == "vertex":
             if not HAS_VERTEX:
-                raise ImportError("vertexai not installed. Install with 'pip install google-cloud-aiplatform'")
-            # Project/location should be initialized globally in app.py or passed here
+                raise ImportError("vertexai not installed.")
             self.model_name = model or "gemini-1.5-pro-001"
         else:
             raise ValueError(f"Unknown provider: {provider}")
@@ -56,6 +69,11 @@ class ContentGenerator:
                 response_format={"type": "json_object"}
             )
             raw_output = response.choices[0].message.content
+        elif self.provider == "gemini":
+            model = genai.GenerativeModel(self.model_name)
+            full_prompt = f"SYSTEM: {system_prompt}\n\nUSER: {user_prompt}\n\nReturn JSON ONLY."
+            response = model.generate_content(full_prompt)
+            raw_output = response.text
         else:
             # Vertex AI logic
             model = GenerativeModel(self.model_name)

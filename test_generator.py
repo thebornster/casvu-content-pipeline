@@ -3,7 +3,7 @@ import json
 from voice_card import (
     VoiceCard, ToneProfile, ToneSetting, ToneAxis, StyleMechanics, 
     ContentLength, Channel, Persona, AwarenessLevel, Vocabulary, 
-    CTAProfile, VisualProfile, GenerationRecipe, ContentIntent
+    CTAProfile, VisualProfile, GenerationRecipe, ContentIntent, FunnelStage
 )
 from generator import ContentGenerator
 
@@ -57,15 +57,15 @@ def run_test():
         examples=[],
         confidence=[],
         recipes=[
-            GenerationRecipe(channel=Channel.LINKEDIN, intent=ContentIntent.STORYTELLING, funnel_stage=AwarenessLevel.PROBLEM_AWARE)
+            GenerationRecipe(channel=Channel.LINKEDIN, intent=ContentIntent.STORYTELLING, funnel_stage=FunnelStage.AWARENESS)
         ],
         sources_used=["manual"]
     )
 
     # 2. Initialize Generator
-    # Note: Ensure OPENAI_API_KEY or Vertex credentials are set
+    # Note: Ensure GEMINI_API_KEY is set in environment
     try:
-        gen = ContentGenerator(provider="openai")
+        gen = ContentGenerator(provider="gemini")
         print("✅ Generator initialized.")
         
         # 3. Generate
