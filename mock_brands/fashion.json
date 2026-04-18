@@ -34,7 +34,8 @@
     "core_aspiration": "Looking good without compromising ethical standards",
     "objections": ["Higher price premium for organic"],
     "triggers": ["Transparent supply chain", "Natural fibers"],
-    "preferred_channels": ["instagram"]
+    "preferred_channels": ["instagram"],
+    "sample_message": "I care about where my clothes come from. I want style that respects the planet."
   }],
   "vocabulary": {"entries": [], "semantic_off_limits": []},
   "cta": {"variants": [], "default_intensity": "medium"},

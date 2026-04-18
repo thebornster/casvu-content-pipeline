@@ -33,7 +33,8 @@
     "core_aspiration": "Full operational transparency through AI",
     "objections": ["Long implementation cycles"],
     "triggers": ["Efficiency gains through automation"],
-    "preferred_channels": ["linkedin"]
+    "preferred_channels": ["linkedin"],
+    "sample_message": "Legacy systems are costing us millions in lost efficiency. I need a roadmap that scales with intelligence, not just more headcount."
   }],
   "vocabulary": {"entries": [], "semantic_off_limits": []},
   "cta": {"variants": [], "default_intensity": "hard"},
