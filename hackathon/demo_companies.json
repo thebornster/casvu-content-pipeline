@@ -1,0 +1,103 @@
+{
+  "companies": [
+    {
+      "id": "kanniston-leipomo",
+      "name": "Kanniston Leipomo",
+      "website": "https://www.kannistonleipomo.fi",
+      "industry": "bakery",
+      "city": "Helsinki",
+      "country": "Finland",
+      "founded": 1914,
+      "brand_voice": "warm-local",
+      "target_languages": ["fi", "en"],
+      "cta_goal": "visit-store",
+      "target_audience": "Helsinki residents, food tourists, artisan bread lovers",
+      "trust_signals": {
+        "years_in_business": 112,
+        "locations": "Multiple bakery shops in Helsinki & Espoo",
+        "specialty": "Stone-oven sourdough, artisan levain breads",
+        "certifications": ["Lactose-free", "Dairy-free", "Vegan options"],
+        "delivery": "Available via Wolt"
+      },
+      "brand_style_notes": "Warm brown, cream, wheat gold. Playfair Display + Lato fonts. Rustic, artisanal photography. Nostalgic Finnish pride.",
+      "raw_text": "Kanniston Leipomo on vuonna 1914 perustettu perinteikäs helsinkiläinen leipomo. Leipomo tunnetaan erityisesti laadukkaista juurileivistä ja artesaanileivonnaisista. Tuotanto sijaitsee Herttoniemessä, Mekaanikonkatu 4. Leipomolla on useita omia leipomomyymälöitä Helsingissä ja Espoossa. Valikoimasta löytyy artesaanilevain, rustiikkilevain, Kanniston Levain, 100% ruisleipä, kankurinleipä, mallassiemenvuoka ja pellava-kaurakierre. Leivät paistetaan kiviarinauunissa ja taikinoiden annetaan levätä rauhassa. Käytetään leipäjuurta maun ja rakenteen parantamiseksi. Tuotteet ovat pääsääntöisesti laktoosittomia, maidottomia ja vegaanisia. Tilaaminen onnistuu myymälöiden kautta tai Wolt-kotiinkuljetuksella.",
+      "services": [
+        "Artisan sourdough breads (levain)",
+        "Finnish rye bread (100% ruisleipä)",
+        "Pastries and baked goods",
+        "In-store bakery experience",
+        "Wolt delivery service",
+        "Custom orders"
+      ]
+    },
+    {
+      "id": "nosto",
+      "name": "Nosto",
+      "website": "https://www.nosto.com",
+      "industry": "tech-startup",
+      "city": "Helsinki",
+      "country": "Finland",
+      "founded": 2011,
+      "brand_voice": "bold-modern",
+      "target_languages": ["en", "fi"],
+      "cta_goal": "request-demo",
+      "target_audience": "E-commerce managers, CMOs, Shopify merchants, enterprise retail brands",
+      "trust_signals": {
+        "years_in_business": 15,
+        "clients": "Global enterprise e-commerce brands",
+        "technology": "experience.AI™ engine with Predictive, Semantic, Visual, and Generative AI",
+        "integrations": "Shopify, Salesforce Commerce Cloud, Adobe Commerce, BigCommerce",
+        "ai_agent": "Huginn - agentic AI for commerce"
+      },
+      "brand_style_notes": "Dark navy/black backgrounds, electric purple/blue gradients, white text. Clean sans-serif typography. Data visualization aesthetic. Premium tech feel.",
+      "raw_text": "Nosto is an AI-powered Commerce Experience Platform (CXP) that helps ecommerce businesses deliver personalized shopping experiences. The platform uses experience.AI™ to unify customer, product, and content data across touchpoints. Key capabilities include Predictive Product Recommendations that help shoppers discover products using real-time behavioral data and Predictive AI to increase conversions, basket size, and retention. On-site Search Personalization provides AI-powered ecommerce search that understands intent and delivers hyper-relevant, personalized results. Category Merchandising automates category page merchandising using smart rules based on product performance metrics, attributes, and individual shopper preferences. Huginn is Nosto's AI agent that operates 24/7 to uncover revenue opportunities, answer strategic questions, and enhance customer interactions. The platform integrates with Shopify, Salesforce Commerce Cloud, Adobe Commerce, BigCommerce, Klaviyo, and more. Nosto offers Product Experience Cloud and Content Experience Cloud solutions including A/B Testing, Content Personalization, Behavioral Pop-Ups, and Shoppable UGC.",
+      "services": [
+        "Predictive Product Recommendations",
+        "AI-Powered Personalized Search",
+        "Category Merchandising",
+        "Dynamic Bundles",
+        "Post-Purchase Upsell",
+        "Content Personalization",
+        "A/B Testing & Optimization",
+        "Behavioral Pop-Ups",
+        "Shoppable UGC",
+        "Huginn Agentic AI"
+      ]
+    },
+    {
+      "id": "yliopiston-apteekki",
+      "name": "Yliopiston Apteekki",
+      "website": "https://www.yliopistonapteekki.fi",
+      "industry": "pharmacy",
+      "city": "Helsinki",
+      "country": "Finland",
+      "founded": 1755,
+      "brand_voice": "clinical-trustworthy",
+      "target_languages": ["fi", "en", "sv"],
+      "cta_goal": "order-online",
+      "target_audience": "Finnish consumers, healthcare professionals, pet owners, families",
+      "trust_signals": {
+        "years_in_business": 271,
+        "owner": "University of Helsinki",
+        "locations": "17 physical pharmacies nationwide",
+        "certifications": ["Social Enterprise mark", "University-owned"],
+        "services_24h": "24-hour telephone and chat customer service",
+        "specialty": "Rare/ex tempore medication manufacturing, pharmacy student training, pharmaceutical research"
+      },
+      "brand_style_notes": "Clean white, pharmacy blue (#0077B6), trust green accents. Clinical sans-serif typography. Product photography, pharmacist interactions. Professional and calming.",
+      "raw_text": "Yliopiston Apteekki on Suomen suurin apteekki, jonka omistaa Helsingin yliopisto. Perustettu vuonna 1755, se on palvellut suomalaisia yli 270 vuotta. Apteekilla on 17 toimipistettä ympäri Suomea sekä kattava verkkoapteekkipalvelu osoitteessa ya.fi. Yliopiston Apteekki kantaa Yhteiskunnallinen yritys -merkkiä, ja sen tuotto ohjataan koulutukseen ja tutkimukseen. Palveluihin kuuluvat lääkeneuvonta, lääkehoidon arviointi, itsehoitotuotteiden asiantuntijaneuvonta, annosjakelu, 24 tunnin puhelin- ja chat-asiakaspalvelu, mobiilisovellus lääkemuistutuksineen ja Kela-korvauslaskureineen, sekä kanta-asiakasohjelma. Tuotevalikoimaan kuuluvat reseptilääkkeet, itsehoitolääkkeet, vitamiinit, ravintolisät, terveyskosmetiikka, eläintarvikkeet ja -lääkkeet. Wolt-pikatoimitus on saatavilla nopeaan ja turvalliseen toimitukseen.",
+      "services": [
+        "Prescription medications (online & in-store)",
+        "Over-the-counter medicines",
+        "Vitamins and supplements",
+        "Health cosmetics",
+        "Pet pharmacy products",
+        "Dose dispensing",
+        "24/7 pharmacist chat & phone support",
+        "Medication therapy management",
+        "Wolt express delivery",
+        "Loyalty program"
+      ]
+    }
+  ]
+}

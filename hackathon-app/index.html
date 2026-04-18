@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CASVU — AI-Powered GEO-SEO Content Engine</title>
+  <meta name="description"
+    content="Transform any business website into GEO-optimized, multilingual marketing copy, social media posts, and email campaigns that AI search engines cite." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+  <div id="app">
+    <div class="bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+      <div class="nav-inner">
+        <div class="nav-brand">
+          <div class="brand-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <rect width="28" height="28" rx="6" fill="url(#lg)" />
+              <path d="M7 14L11.5 9L16 14L20.5 9" stroke="#fff" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M7 19L11.5 14L16 19L20.5 14" stroke="#fff" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" opacity=".5" />
+              <defs>
+                <linearGradient id="lg" x1="0" y1="0" x2="28" y2="28">
+                  <stop stop-color="#7C3AED" />
+                  <stop offset="1" stop-color="#2563EB" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="brand-name">CASVU</span>
+          <span class="brand-badge">GEO Engine</span>
+        </div>
+        <div class="nav-links">
+          <a href="#how-it-works" class="nav-link">How It Works</a>
+          <a href="#engine" class="nav-link">Engine</a>
+          <a href="#market" class="nav-link">Market</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge"><span class="badge-dot"></span>GEO + SEO + Social + Email — One Engine</div>
+        <h1 class="hero-title">Make AI Search Engines<br /><span class="gradient-text">Cite Your Business</span></h1>
+        <p class="hero-subtitle">Paste any website URL. Get GEO-optimized copy, branded social media posts for every
+          platform, and ready-to-send email campaigns — in seconds.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary"
+            onclick="document.getElementById('engine').scrollIntoView({behavior:'smooth'})">
+            <span>Try It Now</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button class="btn btn-secondary"
+            onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">See How It
+            Works</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-value">527%</span><span class="stat-label">AI traffic growth YoY</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-value">6</span><span class="stat-label">Content types generated</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-value">&lt;1min</span><span class="stat-label">From URL to full
+              campaign</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how-it-works">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-badge">Architecture</span>
+          <h2 class="section-title">How CASVU Works</h2>
+          <p class="section-subtitle">One URL in → full marketing campaign out</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <div class="step-icon">🔍</div>
+            <h3>Scan & Analyze</h3>
+            <p>Scrape any URL. Extract text, detect industry, identify brand voice, services, and trust signals
+              automatically.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <div class="step-icon">⚡</div>
+            <h3>GEO Transform</h3>
+            <p>Apply 6 research-backed citability rules: optimal passage length, answer-first patterns, definition
+              starters, statistical density scoring.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <div class="step-icon">📱</div>
+            <h3>Generate Everything</h3>
+            <p>Produce GEO website copy, Instagram/LinkedIn/Twitter/Facebook/TikTok posts, and email campaigns — all
+              brand-aligned.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGINE -->
+    <section class="section engine-section" id="engine">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-badge">Live Engine</span>
+          <h2 class="section-title">Generate Your Campaign</h2>
+          <p class="section-subtitle">Paste any website URL or pick a demo company</p>
+        </div>
+
+        <!-- URL Input -->
+        <div class="url-input-area">
+          <div class="url-input-wrap">
+            <svg class="url-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M8.5 14.5L5.5 11.5C4.1 10.1 4.1 7.9 5.5 6.5L8 4C9.4 2.6 11.6 2.6 13 4L13.5 4.5"
+                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M11.5 5.5L14.5 8.5C15.9 9.9 15.9 12.1 14.5 13.5L12 16C10.6 17.4 8.4 17.4 7 16L6.5 15.5"
+                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <input type="text" id="url-input" class="url-input" placeholder="Enter any website URL (e.g. example.com)"
+              autocomplete="off" />
+            <button class="btn btn-generate" id="btn-generate" onclick="handleGenerate()">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                <path d="M10 2L12.5 7.5L18 10L12.5 12.5L10 18L7.5 12.5L2 10L7.5 7.5L10 2Z" stroke="currentColor"
+                  stroke-width="1.5" fill="currentColor" fill-opacity=".2" />
+              </svg>
+              <span>Generate</span>
+            </button>
+          </div>
+          <div class="quick-demos">
+            <span class="quick-label">Quick demos:</span>
+            <button class="quick-btn" onclick="setUrl('www.kannistonleipomo.fi')">🍞 Bakery</button>
+            <button class="quick-btn" onclick="setUrl('nosto.com')">🚀 Tech SaaS</button>
+            <button class="quick-btn" onclick="setUrl('yliopistonapteekki.fi')">💊 Pharmacy</button>
+          </div>
+        </div>
+
+        <!-- Error -->
+        <div class="error-bar" id="error-bar" style="display:none;">
+          <span id="error-text"></span>
+          <button onclick="document.getElementById('error-bar').style.display='none'">✕</button>
+        </div>
+
+        <!-- Results -->
+        <div id="results-area" style="display:none;">
+
+          <!-- Company Info Bar -->
+          <div class="company-bar" id="company-bar"></div>
+
+          <!-- Score Dashboard -->
+          <div class="score-dashboard" id="score-dashboard">
+            <div class="score-main">
+              <div class="score-gauge">
+                <svg viewBox="0 0 120 120" class="gauge-svg">
+                  <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="8" />
+                  <circle cx="60" cy="60" r="52" fill="none" stroke="url(#gg)" stroke-width="8" stroke-linecap="round"
+                    stroke-dasharray="327" stroke-dashoffset="327" class="gauge-fill" id="gauge-fill"
+                    transform="rotate(-90 60 60)" />
+                  <defs>
+                    <linearGradient id="gg">
+                      <stop stop-color="#22D3EE" />
+                      <stop offset="1" stop-color="#7C3AED" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="gauge-value" id="gauge-value">0</div>
+                <div class="gauge-label">Citability Score</div>
+              </div>
+            </div>
+            <div class="score-breakdown">
+              <div class="score-item">
+                <div class="score-item-header"><span>Answer Block Quality</span><span class="score-item-value"
+                    id="score-abq">0</span></div>
+                <div class="score-bar">
+                  <div class="score-bar-fill" id="bar-abq"></div>
+                </div>
+              </div>
+              <div class="score-item">
+                <div class="score-item-header"><span>Self-Containment</span><span class="score-item-value"
+                    id="score-sc">0</span></div>
+                <div class="score-bar">
+                  <div class="score-bar-fill" id="bar-sc"></div>
+                </div>
+              </div>
+              <div class="score-item">
+                <div class="score-item-header"><span>Structural Readability</span><span class="score-item-value"
+                    id="score-sr">0</span></div>
+                <div class="score-bar">
+                  <div class="score-bar-fill" id="bar-sr"></div>
+                </div>
+              </div>
+              <div class="score-item">
+                <div class="score-item-header"><span>Statistical Density</span><span class="score-item-value"
+                    id="score-sd">0</span></div>
+                <div class="score-bar">
+                  <div class="score-bar-fill" id="bar-sd"></div>
+                </div>
+              </div>
+              <div class="score-item">
+                <div class="score-item-header"><span>Uniqueness Signals</span><span class="score-item-value"
+                    id="score-us">0</span></div>
+                <div class="score-bar">
+                  <div class="score-bar-fill" id="bar-us"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Output Tabs -->
+          <div class="output-tabs" id="output-tabs">
+            <button class="tab-btn active" data-tab="website" onclick="switchTab('website')">🌐 Website Copy</button>
+            <button class="tab-btn" data-tab="social" onclick="switchTab('social')">📱 Social Media</button>
+            <button class="tab-btn" data-tab="email" onclick="switchTab('email')">📧 Email</button>
+            <button class="tab-btn" data-tab="seo" onclick="switchTab('seo')">🔍 SEO Data</button>
+          </div>
+
+          <!-- Tab: Website Copy -->
+          <div class="tab-panel active" id="panel-website"></div>
+
+          <!-- Tab: Social Media -->
+          <div class="tab-panel" id="panel-social">
+            <div class="social-tabs">
+              <button class="social-tab active" data-platform="instagram" onclick="switchPlatform('instagram')">📸
+                Instagram</button>
+              <button class="social-tab" data-platform="linkedin" onclick="switchPlatform('linkedin')">💼
+                LinkedIn</button>
+              <button class="social-tab" data-platform="twitter" onclick="switchPlatform('twitter')">𝕏 Twitter</button>
+              <button class="social-tab" data-platform="facebook" onclick="switchPlatform('facebook')">👤
+                Facebook</button>
+              <button class="social-tab" data-platform="tiktok" onclick="switchPlatform('tiktok')">🎵 TikTok</button>
+            </div>
+            <div id="social-content"></div>
+          </div>
+
+          <!-- Tab: Email -->
+          <div class="tab-panel" id="panel-email">
+            <div class="social-tabs">
+              <button class="social-tab active" data-platform="newsletter" onclick="switchEmailType('newsletter')">📬
+                Newsletter</button>
+              <button class="social-tab" data-platform="promo" onclick="switchEmailType('promo')">🔥 Promo</button>
+              <button class="social-tab" data-platform="welcome" onclick="switchEmailType('welcome')">👋
+                Welcome</button>
+            </div>
+            <div id="email-content"></div>
+          </div>
+
+          <!-- Tab: SEO -->
+          <div class="tab-panel" id="panel-seo"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Market -->
+    <section class="section" id="market">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-badge">Why Now</span>
+          <h2 class="section-title">The Market Shift Is Here</h2>
+          <p class="section-subtitle">AI search is eating traditional search. Only 23% of marketers are optimizing for
+            it.</p>
+        </div>
+        <div class="market-grid">
+          <div class="market-card">
+            <div class="market-value">$850M+</div>
+            <div class="market-label">GEO services market (2025)</div>
+            <div class="market-growth">→ $7.3B by 2031</div>
+          </div>
+          <div class="market-card">
+            <div class="market-value">900M+</div>
+            <div class="market-label">ChatGPT weekly active users</div>
+            <div class="market-growth">All searching for answers</div>
+          </div>
+          <div class="market-card">
+            <div class="market-value">50%</div>
+            <div class="market-label">Search traffic drop by 2028</div>
+            <div class="market-growth">Gartner prediction</div>
+          </div>
+          <div class="market-card">
+            <div class="market-value">3x</div>
+            <div class="market-label">Brand mentions vs backlinks</div>
+            <div class="market-growth">For AI visibility correlation</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <p>CASVU — Built for the AI search era. Hackathon 2026.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loading-overlay" style="display:none;">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <div class="loading-text" id="loading-text">Scanning website...</div>
+      <div class="loading-steps" id="loading-steps">
+        <div class="loading-step active" id="ls-1">● Fetching website content</div>
+        <div class="loading-step" id="ls-2">○ Detecting industry & brand</div>
+        <div class="loading-step" id="ls-3">○ Generating GEO website copy</div>
+        <div class="loading-step" id="ls-4">○ Creating social media posts</div>
+        <div class="loading-step" id="ls-5">○ Building email campaigns</div>
+        <div class="loading-step" id="ls-6">○ Scoring AI citability</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+
+</html>
