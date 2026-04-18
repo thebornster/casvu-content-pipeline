@@ -12,6 +12,7 @@ The pipeline dynamically crawls a given URL, uses AI to distill the brand's uniq
 - **Dynamic VoiceCard Builder**: Uses AI to process the scraped text and build a structured persona of the brand, quantifying tone axes (e.g., formal vs. casual) and extracting brand-specific vocabulary.
 - **GEO-SEO Optimized Content**: Uses the "Master Prompt" engine to generate marketing copy that scores highly on AI search engine citability metrics (e.g., Perplexity, ChatGPT, Gemini).
 - **Multilingual Support**: Supports transcreation (not just direct translation) into multiple languages while preserving the extracted brand voice.
+- **Engagement Prediction Model**: A machine learning pipeline that analyzes the structural NLP features of draft posts (hooks, formatting, readability) to predict potential engagement tiers before publishing.
 - **Streamlit Dashboard**: A sleek user interface to launch the pipeline and visualize the generated copy, SEO scores, and visual DNA.
 
 ---
@@ -32,6 +33,13 @@ casvu-ai/
 │   ├── voice_card.py     # Pydantic models defining the VoiceCard schema
 │   └── __init__.py       # Package definition
 ├── content_engine/       # Pipeline for daily trend analysis (Scout, Ear, Brain, Strategist)
+├── engagement_model/     # Machine learning module for predicting LinkedIn post engagement
+│   ├── scraper/          # Tools for collecting LinkedIn post data via browser automation
+│   ├── data/             # Raw and processed datasets (CSV)
+│   ├── features/         # NLP feature extraction logic (extractor.py)
+│   ├── training/         # Model training scripts
+│   ├── model/            # Saved ML models (.pkl)
+│   └── predictor.py      # Inference script to score draft posts
 ├── ui/
 │   └── translations.py   # Localization dictionary for the Streamlit dashboard
 ├── docs/
