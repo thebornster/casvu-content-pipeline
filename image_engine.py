@@ -63,14 +63,17 @@ def create_promo_asset(company_profile: dict) -> str:
     try:
         response = requests.get(pollinations_url)
         response.raise_for_status()
-        base_image = Image.open(BytesIO(response.content)).convert('RGBA')
+        base_image = Image.open(BytesIO(response.content))
     except requests.exceptions.RequestException as e:
         print(f"Error fetching from Pollinations AI: {e}. Falling back to solid color.")
         primary_color_rgb = _hex_to_rgb(company_profile.get('primary_color', '#333333'))
         base_image = Image.new('RGBA', (WIDTH, HEIGHT), color=primary_color_rgb)
 
+    # Enforce RGBA Mode
+    base_image = base_image.convert('RGBA')
+
     # --- 3. Create and Apply Readability Overlay ---
-    overlay = Image.new('RGBA', (WIDTH, HEIGHT), (0, 0, 0, 0))
+    overlay = Image.new('RGBA', base_image.size, (0, 0, 0, 0))
     draw_overlay = ImageDraw.Draw(overlay)
     
     overlay_start_y = int(HEIGHT * 0.4)
