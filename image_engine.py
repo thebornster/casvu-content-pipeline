@@ -17,7 +17,7 @@ def apply_brand_identity(base_image: Image.Image, logo_url: str, brand_color_hex
     """
     try:
         # Download the logo
-        response = requests.get(logo_url)
+        response = requests.get(logo_url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'})
         response.raise_for_status()  # Raise an exception for bad status codes
         logo_bytes = BytesIO(response.content)
         
