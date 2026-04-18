@@ -1,0 +1,9 @@
+streamlit
+openai
+google-generativeai
+google-cloud-aiplatform
+beautifulsoup4
+python-dotenv
+exa-py
+pydantic
+requests
