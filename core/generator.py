@@ -10,11 +10,13 @@ except ImportError:
     HAS_VERTEX = False
 
 try:
-    import google.generativeai as genai
+    from google import genai
     HAS_GEMINI = True
 except ImportError:
     HAS_GEMINI = False
 
+import sys
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from voice_card import VoiceCard, Channel, Persona, AwarenessLevel, ContentIntent, FunnelStage
 
 class ContentGenerator:
@@ -30,12 +32,12 @@ class ContentGenerator:
             self.model = model or "gpt-4o"
         elif provider == "gemini":
             if not HAS_GEMINI:
-                raise ImportError("google-generativeai not installed.")
+                raise ImportError("google-genai not installed. Run: pip install google-genai")
             api_key = os.environ.get("GEMINI_API_KEY")
             if not api_key:
                 raise ValueError("GEMINI_API_KEY not found in environment.")
-            genai.configure(api_key=api_key)
-            self.model_name = model or "gemini-pro-latest"
+            self.gemini_client = genai.Client(api_key=api_key)
+            self.model_name = model or "gemini-2.5-flash"
         elif provider == "vertex":
             if not HAS_VERTEX:
                 raise ImportError("vertexai not installed.")
@@ -48,7 +50,8 @@ class ContentGenerator:
                  channel: Channel, 
                  persona_id: str, 
                  task: str, 
-                 language: str = "English") -> Dict:
+                 language: str = "English",
+                 context_brief: Optional[Dict] = None) -> Dict:
         """
         Generates content for a specific channel and persona using the Master Prompt logic.
         """
@@ -57,6 +60,9 @@ class ContentGenerator:
         
         # 2. Build the User Prompt
         user_prompt = f"TASK: {task}\n\nDeliver the content in {language}. If the language is not English, also provide a short English summary of the approach used."
+        
+        if context_brief:
+            user_prompt += f"\n\n--- CONTENT BRIEF CONTEXT ---\n{json.dumps(context_brief, indent=2)}\n\nUse the strategic context above to inform the content angle, framework, and keywords."
 
         # 3. Call LLM
         if self.provider == "openai":
@@ -70,9 +76,11 @@ class ContentGenerator:
             )
             raw_output = response.choices[0].message.content
         elif self.provider == "gemini":
-            model = genai.GenerativeModel(self.model_name)
             full_prompt = f"SYSTEM: {system_prompt}\n\nUSER: {user_prompt}\n\nReturn JSON ONLY."
-            response = model.generate_content(full_prompt)
+            response = self.gemini_client.models.generate_content(
+                model=self.model_name,
+                contents=full_prompt,
+            )
             raw_output = response.text
         else:
             # Vertex AI logic
