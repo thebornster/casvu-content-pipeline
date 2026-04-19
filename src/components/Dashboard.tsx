@@ -102,7 +102,17 @@ export default function Dashboard({ targetUrl }: DashboardProps) {
     if (typeof item === 'string') return item;
     
     try {
-      const data = item.content || item;
+      let data = item.content || item;
+
+      // HARDENING: If data is a string that looks like JSON, try to parse it
+      if (typeof data === 'string' && data.trim().startsWith('{')) {
+        try {
+          const parsed = JSON.parse(data.trim());
+          if (typeof parsed === 'object') data = parsed;
+        } catch (e) {
+          // Not valid JSON, keep as is
+        }
+      }
 
       // Detect Structured Social Object (Hook, Body, CTA)
       if (typeof data === 'object' && (data.hook || data.body || data.cta)) {

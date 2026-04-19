@@ -220,7 +220,7 @@ def generate_content(request: GenerateRequest):
             print(f"🚀 [TRACE] Stage 2a: LinkedIn...")
             linkedin_result = gen.generate(
                 voice_card=vc, channel=Channel.LINKEDIN, persona_id=target_persona,
-                task=f"{base_task} Create a high-impact LinkedIn post.", language="English"
+                task=f"{base_task} Create a high-impact LinkedIn post. Return a JSON structure with hook, body, and cta.", language="English"
             )
             result_payload["content"]["linkedin"] = sanitize_output(linkedin_result)
         except Exception as e:
@@ -231,7 +231,7 @@ def generate_content(request: GenerateRequest):
             print(f"🚀 [TRACE] Stage 2b: Instagram...")
             instagram_result = gen.generate(
                 voice_card=vc, channel=Channel.INSTAGRAM, persona_id=target_persona,
-                task=f"{base_task} Create a short, punchy Instagram caption.", language="English"
+                task=f"{base_task} Create a short, punchy Instagram caption. Return a JSON structure with hook, body, and cta.", language="English"
             )
             result_payload["content"]["instagram"] = sanitize_output(instagram_result)
         except Exception as e:
