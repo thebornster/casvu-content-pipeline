@@ -73,6 +73,7 @@ export default function Dashboard({ targetUrl }: DashboardProps) {
           industry: data.brand.industry || 'Technology',
           visual_prompt: prompt,
           aspect_ratio: aspect,
+          visual_profile: data.brand.visual,
         }),
       });
 

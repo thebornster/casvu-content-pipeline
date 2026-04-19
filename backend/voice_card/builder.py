@@ -37,6 +37,7 @@ The Voice Card captures:
 - Who the brand is (name, industry, value props)
 - How they write (tone axes on 0.0–1.0 scales, vocabulary rules, style)
 - Who they're writing for (personas with awareness levels and pain points)
+- Visual Identity (colors, imagery style, logo descriptors inferred from their language and self-description)
 - What they want readers to do (CTAs)
 
 OUTPUT RULES — non-negotiable:

@@ -1,7 +1,7 @@
 import sys
 import os
 import json
-from typing import Dict
+from typing import Dict, Optional
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -41,6 +41,7 @@ class GenerateImageRequest(BaseModel):
     industry: str
     visual_prompt: str
     aspect_ratio: str = "1:1"
+    visual_profile: Optional[dict] = None  # Captured during VoiceCard phase
 
 class SpymasterRequest(BaseModel):
     competitor_urls: list
@@ -336,6 +337,7 @@ def generate_image_endpoint(request: GenerateImageRequest):
             industry=request.industry,
             visual_prompt=request.visual_prompt,
             aspect_ratio=request.aspect_ratio,
+            visual_profile=request.visual_profile,
         )
         return {
             "image_base64": result["image_base64"],
