@@ -57,7 +57,13 @@ test_output/
 
 # OS
 Thumbs.db
-.DS_Store
 
 # Git worktrees
 .worktrees/
+
+# Web App & Backend
+node_modules/
+.vite/
+dist/
+backend/history/
+backend/monitored_sites.json

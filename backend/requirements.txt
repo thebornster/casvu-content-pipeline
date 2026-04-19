@@ -1,0 +1,15 @@
+beautifulsoup4
+google-generativeai
+requests
+openai
+python-dotenv
+fastapi
+uvicorn
+pydantic
+google-genai
+pandas
+scikit-learn
+lightgbm
+textstat
+emoji
+exa-py
