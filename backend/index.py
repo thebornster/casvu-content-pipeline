@@ -259,19 +259,40 @@ def generate_content(request: GenerateRequest):
             )
             
             website_content = website_result.get("content", {})
+            
+            # Robust JSON extraction
+            parsed_data = {}
             if isinstance(website_content, str):
                 try:
                     import json, re
                     json_str = website_content
+                    # Clean up markdown fences
                     if "```json" in json_str:
                         json_str = json_str.split("```json")[1].split("```")[0]
                     elif "```" in json_str:
                         json_str = json_str.split("```")[1].split("```")[0]
-                    website_result["content"] = json.loads(json_str.strip())
+                    parsed_data = json.loads(json_str.strip())
                 except Exception as e:
-                    print(f"⚠️ [WARNING] Failed to parse website_content JSON: {e}")
+                    print(f"⚠️ [WARNING] Failed to parse website_content JSON string: {e}")
+            elif isinstance(website_content, dict):
+                parsed_data = website_content
 
-            result_payload["content"]["website"] = website_result
+            # Fallback: Check if the AI returned the layout directly in the root of website_result
+            # (which happens when our new 'Schema-Aware' generator works correctly)
+            if not parsed_data or "hero_headline" not in parsed_data:
+                # Look for keys in the parent object
+                potential_keys = ["hero_headline", "features", "about_section"]
+                if any(k in website_result for k in potential_keys):
+                    parsed_data = {k: website_result[k] for k in website_result if k in (potential_keys + ["meta_description", "cta_text", "hero_subheadline"])}
+
+            # Final check: if we found some layout data, we use it. Otherwise, use the 'content' string as a fallback.
+            if parsed_data and any(k in parsed_data for k in ["hero_headline", "headline", "about_section"]):
+                result_payload["content"]["website"] = parsed_data
+            else:
+                result_payload["content"]["website"] = website_result
+
+            print(f"✅ [TRACE] Website Copy complete (Keys found: {list(parsed_data.keys()) if parsed_data else 'None'})")
+
         except Exception as e:
             print(f"❌ [ERROR] Website Copy Failed: {e}")
             result_payload["content"]["website"] = None
@@ -313,12 +334,23 @@ def generate_content(request: GenerateRequest):
             result_payload["content"][channel]["engagement"] = engagement_data
 
         # Keep legacy top-level keys for LinkedIn to avoid immediate frontend breakage 
-        # while we migrate to the new nested structure
-        li_engagement = result_payload["content"]["linkedin"].get("engagement", {})
-        result_payload["engagement_tier"] = li_engagement.get("tier", "unknown")
-        result_payload["engagement_probs"] = li_engagement.get("probabilities", {})
-        result_payload["engagement_advice"] = li_engagement.get("advice", "")
-        result_payload["needs_review"] = li_engagement.get("needs_review", True)
+        # while we migrate to the new nested structure.
+        # SAFE ACCESS: Use .get() to avoid 500 errors if LinkedIn generation failed.
+        content_map = result_payload.get("content", {})
+        li_data = content_map.get("linkedin")
+        
+        if li_data and isinstance(li_data, dict):
+            li_engagement = li_data.get("engagement", {})
+            result_payload["engagement_tier"] = li_engagement.get("tier", "unknown")
+            result_payload["engagement_probs"] = li_engagement.get("probabilities", {})
+            result_payload["engagement_advice"] = li_engagement.get("advice", "")
+            result_payload["needs_review"] = li_engagement.get("needs_review", True)
+        else:
+            print(f"⚠️ [WARNING] LinkedIn content missing from payload. Skipping legacy ROI update.")
+            result_payload["engagement_tier"] = "unknown"
+            result_payload["engagement_probs"] = {}
+            result_payload["engagement_advice"] = "LinkedIn content generation failed or was skipped."
+            result_payload["needs_review"] = True
 
         print(f"✅ [TRACE] Pipeline complete.")
         return result_payload

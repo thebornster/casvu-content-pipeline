@@ -97,18 +97,47 @@ export default function Dashboard({ targetUrl }: DashboardProps) {
 
   const renderContent = (item: any) => {
     if (!item) return 'No content generated';
+    
+    // Case 1: Raw String
     if (typeof item === 'string') return item;
     
     try {
-      if (item.body) return typeof item.body === 'string' ? item.body : JSON.stringify(item.body);
-      if (item.content) return typeof item.content === 'string' ? item.content : JSON.stringify(item.content);
-      if (item.caption) return typeof item.caption === 'string' ? item.caption : JSON.stringify(item.caption);
-      if (item.hook) return typeof item.hook === 'string' ? item.hook : JSON.stringify(item.hook);
-      if (item.text) return typeof item.text === 'string' ? item.text : JSON.stringify(item.text);
-      return JSON.stringify(item);
+      const data = item.content || item;
+
+      // Detect Structured Social Object (Hook, Body, CTA)
+      if (typeof data === 'object' && (data.hook || data.body || data.cta)) {
+        const parts = [];
+        if (data.hook) parts.push(data.hook);
+        if (data.body) parts.push(data.body);
+        if (data.cta) parts.push(data.cta);
+        return parts.join('\n\n');
+      } 
+      
+      // Fallbacks
+      if (typeof data === 'string') return data;
+      return JSON.stringify(data, null, 2);
     } catch (e) {
       return String(item);
     }
+  };
+
+  const StrategistInsight = ({ item }: { item: any }) => {
+    if (!item) return null;
+    const notes = item.transcreation_notes || item.notes;
+    const score = item.citability_score || item.score;
+    
+    if (!notes && !score) return null;
+
+    return (
+      <div className="pt-4 border-t border-white/10 mt-4 opacity-70 text-[11px] leading-relaxed">
+        <div className="flex items-center gap-2 mb-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+          <span className="uppercase tracking-widest font-semibold text-white/50">Strategist Insight</span>
+          {score && <span className="ml-auto text-emerald-400 font-mono">Citability: {score}/100</span>}
+        </div>
+        {notes && <p className="italic text-white/40">{notes}</p>}
+      </div>
+    );
   };
 
   const renderHashtags = (hashtags: any) => {
@@ -356,6 +385,7 @@ export default function Dashboard({ targetUrl }: DashboardProps) {
                       
                       <div className="bg-black/40 rounded-xl p-5 mb-4 text-white/80 leading-relaxed font-light whitespace-pre-wrap text-sm border border-white/5">
                         {renderContent(content.linkedin)}
+                        <StrategistInsight item={content.linkedin} />
                       </div>
 
                       {content.linkedin?.engagement && content.linkedin.engagement.tier !== 'unknown' && (
@@ -417,6 +447,7 @@ export default function Dashboard({ targetUrl }: DashboardProps) {
                       
                       <div className="bg-black/40 rounded-xl p-5 mb-4 text-white/80 leading-relaxed font-light whitespace-pre-wrap text-sm border border-white/5">
                         {renderContent(content.instagram)}
+                        <StrategistInsight item={content.instagram} />
                       </div>
 
                       {content.instagram?.engagement && content.instagram.engagement.tier !== 'unknown' && (
@@ -545,9 +576,31 @@ export default function Dashboard({ targetUrl }: DashboardProps) {
                       </div>
                     </div>
                   ) : (
-                    <div className="liquid-glass rounded-2xl p-8 border border-white/5 text-center">
-                      <Loader2 className="w-8 h-8 text-white/20 mx-auto animate-spin mb-3" />
-                      <p className="text-white/40 italic">Website copy is being generated...</p>
+                    <div className="flex flex-col items-center justify-center py-20 bg-black/40 rounded-3xl border border-white/5">
+                      <div className="w-16 h-16 bg-violet-500/10 rounded-full flex items-center justify-center mb-6">
+                        {content.linkedin || content.instagram ? (
+                          <div className="text-red-400 font-bold text-2xl">!</div>
+                        ) : (
+                          <Loader2 className="w-8 h-8 text-violet-400 animate-spin" />
+                        )}
+                      </div>
+                      <h3 className="text-xl text-white font-medium mb-2">
+                        {content.linkedin || content.instagram ? 'Website Copy Unavailable' : 'Generating GEO Copy...'}
+                      </h3>
+                      <p className="text-white/40 text-sm max-w-md text-center">
+                        {content.linkedin || content.instagram 
+                          ? 'We encountered an issue building the landing page layout for this brand. Try re-scanning or check the backend logs.' 
+                          : 'Building citability-optimized landing page sections based on your brand voice.'
+                        }
+                      </p>
+                      {(content.linkedin || content.instagram) && (
+                        <button 
+                          onClick={() => window.location.reload()}
+                          className="mt-6 px-6 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-all text-sm"
+                        >
+                          Retry Scan
+                        </button>
+                      )}
                     </div>
                   )}
                 </motion.div>

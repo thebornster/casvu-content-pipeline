@@ -54,7 +54,7 @@ class ContentGenerator:
         Generates content for a specific channel and persona using the Master Prompt logic.
         """
         # 1. Build the Advanced System Prompt (The "Master Prompt")
-        system_prompt = self._build_master_system_prompt(voice_card, channel, persona_id, language)
+        system_prompt = self._build_master_system_prompt(voice_card, channel, persona_id, language, task)
         
         # 2. Build the User Prompt
         user_prompt = f"TASK: {task}\n\nDeliver the content in {language}."
@@ -92,7 +92,7 @@ class ContentGenerator:
 
         return self._parse_output(raw_output)
 
-    def _build_master_system_prompt(self, vc: VoiceCard, channel: Channel, persona_id: str, language: str) -> str:
+    def _build_master_system_prompt(self, vc: VoiceCard, channel: Channel, persona_id: str, language: str, task: str) -> str:
         """
         Combines the VoiceCard logic with the Phase 1 GEO-SEO Master Prompt rules dynamically loaded.
         """
@@ -119,6 +119,26 @@ class ContentGenerator:
         # Voice Card Instructions
         voice_instructions = vc.build_prompt(channel, persona_id, "See task below.")
 
+        # Determine if we need a custom schema based on task instructions
+        custom_schema_requested = any(key in task.lower() for key in ["hero_headline", "features", "cta_text", "json structure"])
+        
+        output_format = f"""
+OUTPUT FORMAT:
+Return a JSON object containing:
+{{
+  "content": "The generated marketing copy",
+  "citability_score": "0-100 estimate of how likely this is to be cited by AI search",
+  "meta_description": "A 160-char GEO-optimized description",
+  "transcreation_notes": "Internal notes on language adaptation (in English)"
+}}
+"""
+        if custom_schema_requested:
+            output_format = f"""
+OUTPUT FORMAT:
+Return a JSON object that satisfies the TASK requirement exactly. 
+Include "citability_score" (0-100) and "transcreation_notes" as additional fields if they don't conflict with the requested schema.
+"""
+
         system_prompt = f"""
 {master_rules}
 
@@ -130,14 +150,7 @@ ADDITIONAL INSTRUCTIONS:
 - TARGET CHANNEL: {channel.value}
 - TARGET PERSONA: {persona.name} (Awareness Level: {persona.awareness_level.value})
 
-OUTPUT FORMAT:
-Return a JSON object containing:
-{{
-  "content": "The generated marketing copy",
-  "citability_score": "0-100 estimate of how likely this is to be cited by AI search",
-  "meta_description": "A 160-char GEO-optimized description",
-  "transcreation_notes": "Internal notes on language adaptation (in English)"
-}}
+{output_format}
 """
         return system_prompt
 
