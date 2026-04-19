@@ -282,30 +282,42 @@ def generate_content(request: GenerateRequest):
             f"Modern, clean, premium aesthetic."
         )
 
-        # Predict Engagement on LinkedIn post
-        engagement_tier = "unknown"
-        engagement_probs = {}
-        engagement_advice = ""
-        needs_review = True
-        
-        linkedin_result_content = result_payload.get("content", {}).get("linkedin", {}).get("content", "")
-        
-        if EngagementPredictor and linkedin_result_content:
-            try:
-                predictor = EngagementPredictor()
-                pred = predictor.predict(str(linkedin_result_content), verbose=False)
-                engagement_tier = pred["tier"]
-                engagement_probs = pred["probabilities"]
-                engagement_advice = pred.get("advice", "")
-                needs_review = engagement_tier in ["low", "medium"]
-            except Exception as e:
-                print(f"⚠️ [WARNING] Predictor failed during generation: {e}")
-                
-        # Add to payload
-        result_payload["engagement_tier"] = engagement_tier
-        result_payload["engagement_probs"] = engagement_probs
-        result_payload["engagement_advice"] = engagement_advice
-        result_payload["needs_review"] = needs_review
+        # --- PREDICT ENGAGEMENT (LinkedIn & Instagram) ---
+        for channel in ["linkedin", "instagram"]:
+            content_obj = result_payload["content"].get(channel)
+            if not content_obj: continue
+            
+            raw_text = content_obj.get("content", "")
+            if not raw_text: continue
+            
+            engagement_data = {
+                "tier": "unknown",
+                "probabilities": {},
+                "advice": "",
+                "needs_review": True
+            }
+            
+            if EngagementPredictor:
+                try:
+                    predictor = EngagementPredictor()
+                    pred = predictor.predict(str(raw_text), verbose=False)
+                    engagement_data["tier"] = pred["tier"]
+                    engagement_data["probabilities"] = pred["probabilities"]
+                    engagement_data["advice"] = pred.get("advice", "")
+                    engagement_data["needs_review"] = pred["tier"] in ["low", "medium"]
+                except Exception as e:
+                    print(f"⚠️ [WARNING] Engagement prediction failed for {channel}: {e}")
+            
+            # Nest engagement data in the channel payload
+            result_payload["content"][channel]["engagement"] = engagement_data
+
+        # Keep legacy top-level keys for LinkedIn to avoid immediate frontend breakage 
+        # while we migrate to the new nested structure
+        li_engagement = result_payload["content"]["linkedin"].get("engagement", {})
+        result_payload["engagement_tier"] = li_engagement.get("tier", "unknown")
+        result_payload["engagement_probs"] = li_engagement.get("probabilities", {})
+        result_payload["engagement_advice"] = li_engagement.get("advice", "")
+        result_payload["needs_review"] = li_engagement.get("needs_review", True)
 
         print(f"✅ [TRACE] Pipeline complete.")
         return result_payload

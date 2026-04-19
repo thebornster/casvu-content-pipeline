@@ -357,31 +357,31 @@ export default function Dashboard({ targetUrl }: DashboardProps) {
                         {renderContent(content.linkedin)}
                       </div>
 
-                      {data.engagement_tier && (
+                      {content.linkedin?.engagement && content.linkedin.engagement.tier !== 'unknown' && (
                         <div className="mb-4 p-4 rounded-xl border border-white/5 bg-black/20">
                           <div className="flex justify-between items-center mb-2">
                              <span className="text-white/50 text-xs uppercase tracking-wider font-mono">Predicted ROI</span>
                              <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
-                                data.engagement_tier === 'high' ? 'bg-green-500/20 text-green-400 border border-green-500/20' : 
-                                data.engagement_tier === 'medium' ? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/20' : 
+                                content.linkedin.engagement.tier === 'high' ? 'bg-green-500/20 text-green-400 border border-green-500/20' : 
+                                content.linkedin.engagement.tier === 'medium' ? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/20' : 
                                 'bg-red-500/20 text-red-400 border border-red-500/20'
                               }`}>
-                                {data.engagement_tier.toUpperCase()} TIER
+                                {content.linkedin.engagement.tier.toUpperCase()} TIER
                               </span>
                           </div>
-                          {data.engagement_probs && data.engagement_probs.high !== undefined && (
+                          {content.linkedin.engagement.probabilities && content.linkedin.engagement.probabilities.high !== undefined && (
                             <div className="flex items-center gap-3 mt-2">
                               <span className="text-white/40 text-xs w-16">High Prob</span>
                               <div className="flex-1 bg-white/5 rounded-full h-1.5">
-                                <div className="bg-green-500 h-1.5 rounded-full" style={{ width: `${Math.min(100, Math.max(0, data.engagement_probs.high * 100))}%` }}></div>
+                                <div className="bg-green-500 h-1.5 rounded-full" style={{ width: `${Math.min(100, Math.max(0, content.linkedin.engagement.probabilities.high * 100))}%` }}></div>
                               </div>
-                              <span className="text-white/80 text-xs font-mono">{(data.engagement_probs.high * 100).toFixed(1)}%</span>
+                              <span className="text-white/80 text-xs font-mono">{(content.linkedin.engagement.probabilities.high * 100).toFixed(1)}%</span>
                             </div>
                           )}
-                          {data.engagement_advice && data.needs_review && (
+                          {content.linkedin.engagement.advice && content.linkedin.engagement.needs_review && (
                              <div className="mt-3 pt-3 border-t border-white/5">
-                               <p className="text-xs text-white/50 mb-1">Optimization Advice:</p>
-                               <p className="text-xs text-white/70 italic border-l-2 border-white/20 pl-2">{data.engagement_advice}</p>
+                               <p className="text-xs text-white/50 mb-1">LinkedIn Optimization:</p>
+                               <p className="text-xs text-white/70 italic border-l-2 border-white/20 pl-2">{content.linkedin.engagement.advice}</p>
                              </div>
                           )}
                         </div>
@@ -417,6 +417,36 @@ export default function Dashboard({ targetUrl }: DashboardProps) {
                       <div className="bg-black/40 rounded-xl p-5 mb-4 text-white/80 leading-relaxed font-light whitespace-pre-wrap text-sm border border-white/5">
                         {renderContent(content.instagram)}
                       </div>
+
+                      {content.instagram?.engagement && content.instagram.engagement.tier !== 'unknown' && (
+                        <div className="mb-4 p-4 rounded-xl border border-white/5 bg-black/20">
+                          <div className="flex justify-between items-center mb-2">
+                             <span className="text-white/50 text-xs uppercase tracking-wider font-mono">Predicted ROI</span>
+                             <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
+                                content.instagram.engagement.tier === 'high' ? 'bg-green-500/20 text-green-400 border border-green-500/20' : 
+                                content.instagram.engagement.tier === 'medium' ? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/20' : 
+                                'bg-red-500/20 text-red-400 border border-red-500/20'
+                              }`}>
+                                {content.instagram.engagement.tier.toUpperCase()} TIER
+                              </span>
+                          </div>
+                          {content.instagram.engagement.probabilities && content.instagram.engagement.probabilities.high !== undefined && (
+                            <div className="flex items-center gap-3 mt-2">
+                              <span className="text-white/40 text-xs w-16">High Prob</span>
+                              <div className="flex-1 bg-white/5 rounded-full h-1.5">
+                                <div className="bg-green-500 h-1.5 rounded-full" style={{ width: `${Math.min(100, Math.max(0, content.instagram.engagement.probabilities.high * 100))}%` }}></div>
+                              </div>
+                              <span className="text-white/80 text-xs font-mono">{(content.instagram.engagement.probabilities.high * 100).toFixed(1)}%</span>
+                            </div>
+                          )}
+                          {content.instagram.engagement.advice && content.instagram.engagement.needs_review && (
+                             <div className="mt-3 pt-3 border-t border-white/5">
+                               <p className="text-xs text-white/50 mb-1">Instagram Optimization:</p>
+                               <p className="text-xs text-white/70 italic border-l-2 border-white/20 pl-2">{content.instagram.engagement.advice}</p>
+                             </div>
+                          )}
+                        </div>
+                      )}
 
                       <div className="flex flex-wrap gap-2 mb-6">
                         {renderHashtags(content.instagram?.hashtags)}
